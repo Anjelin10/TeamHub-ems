@@ -1,8 +1,8 @@
-# TeamHub EMS (Enterprise Management System)
+# TeamHub EMS
 
 TeamHub is a modern, enterprise-grade Employee Management System designed to handle complex organizational workflows, hierarchical task tracking, and workforce analytics with robust Role-Based Access Control (RBAC).
 
-## 👩‍💻 My Role
+## My Role
 
 - Architected and developed a high-performance frontend using **React.js (Vite)** and **Tailwind CSS**.
 - Implemented a complete **Role-Based Access Control (RBAC)** architecture to securely manage visibility and permissions for Admins, Team Leads, and Employees.
@@ -31,7 +31,7 @@ TeamHub is a modern, enterprise-grade Employee Management System designed to han
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 - **Strict Role-Based Dashboards:** Isolated management views and specific permissions for Admin, Team Lead, and Employee roles.
 - **Hierarchical Work Packages:** Create epics, components, and tasks with parent-child tracking, estimates, and dynamic logged time aggregation.
@@ -43,10 +43,6 @@ TeamHub is a modern, enterprise-grade Employee Management System designed to han
 ---
 
 ## 🛠️ Setup (Local Development)
-
-### Prerequisites
-- Node.js (v18+)
-- A Supabase Project (for database and authentication)
 
 ### Installation
 1. Clone the repository and navigate to the client folder:
@@ -69,11 +65,4 @@ TeamHub is a modern, enterprise-grade Employee Management System designed to han
    ```bash
    npm run dev
    ```
-
-### Deployment
-The frontend is heavily optimized and ready to be deployed on platforms like **Vercel** or **Netlify**. Ensure environment variables are securely added to the hosting provider's dashboard.
-
----
-
-## 📄 License
-This project is licensed under the MIT License.
+```
