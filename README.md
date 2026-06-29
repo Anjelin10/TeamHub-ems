@@ -54,8 +54,8 @@ TeamHub is a modern, enterprise-grade Employee Management System designed to han
 2. Environment Configuration:
    Create a `.env` file in the `client/` directory and add your Supabase keys:
    ```env
-   VITE_SUPABASE_URL=your_supabase_project_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   SUPABASE_URL=supabase_project_url
+   SUPABASE_ANON_KEY=supabase_anon_key
    ```
 
 3. Database Setup:
