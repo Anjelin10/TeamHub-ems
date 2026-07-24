@@ -41,7 +41,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const { data, error } = await supabase
         .from('profiles')
-        .select('*')
+        .select('*, company:companies(name)')
         .eq('id', userId)
         .single();
         

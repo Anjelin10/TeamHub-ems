@@ -15,6 +15,7 @@ const Employees = () => {
   const [selectedEmpForAssign, setSelectedEmpForAssign] = useState(null);
   const [selectedTlForAssign, setSelectedTlForAssign] = useState('');
   const [presentUsers, setPresentUsers] = useState(new Set());
+  const [addFormData, setAddFormData] = useState({ fullName: '', role: 'employee' });
 
   useEffect(() => {
     fetchData();
@@ -77,6 +78,14 @@ const Employees = () => {
     e.preventDefault();
     alert("Important: Creating fully authenticated users directly from the Admin frontend is restricted by Supabase for security reasons (it logs the admin out). In a production environment, this form would trigger a secure Edge Function to create the user without affecting your admin session. For now, this is a UI mockup of the requested functionality.");
     setIsAddModalOpen(false);
+  };
+
+  const generateAddEmail = () => {
+    if (!addFormData.fullName || !profile?.company?.name) return '';
+    const namePart = addFormData.fullName.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const compPart = profile.company.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const rolePart = addFormData.role === 'tl' ? 'tl' : 'emp';
+    return `${namePart}.${rolePart}@${compPart}.com`;
   };
 
   return (
@@ -212,11 +221,11 @@ const Employees = () => {
         <form onSubmit={handleAddSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
-            <input type="text" required className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-800 dark:text-white outline-none focus:border-[#1a67a3]" />
+            <input type="text" value={addFormData.fullName} onChange={e => setAddFormData({...addFormData, fullName: e.target.value})} required className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-800 dark:text-white outline-none focus:border-[#1a67a3]" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
-            <input type="email" required className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-800 dark:text-white outline-none focus:border-[#1a67a3]" />
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Auto-Generated Email</label>
+            <input type="text" disabled value={generateAddEmail()} className="w-full bg-gray-100 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-500 outline-none cursor-not-allowed font-mono text-sm" />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
@@ -225,7 +234,7 @@ const Employees = () => {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Role</label>
-              <select required className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-800 dark:text-white outline-none focus:border-[#1a67a3]">
+              <select value={addFormData.role} onChange={e => setAddFormData({...addFormData, role: e.target.value})} required className="w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-800 dark:text-white outline-none focus:border-[#1a67a3]">
                 <option value="employee">Employee</option>
                 <option value="tl">Team Lead</option>
               </select>

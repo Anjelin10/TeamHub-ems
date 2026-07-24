@@ -244,7 +244,7 @@ const Attendance = () => {
     }]).select();
     if (!error && data) {
       setActiveSession(data[0]);
-      fetchData();
+      await fetchData();
     }
   };
 
@@ -265,7 +265,7 @@ const Attendance = () => {
 
     if (!error) {
       setActiveSession(null);
-      fetchData();
+      await fetchData();
     }
   };
 
@@ -304,7 +304,7 @@ const Attendance = () => {
     if (!error) {
        setIsLeaveModalOpen(false);
        resetLeave();
-       fetchData();
+       await fetchData();
     } else {
        alert("Error submitting leave: " + error.message);
     }
@@ -312,7 +312,7 @@ const Attendance = () => {
 
   const updateLeaveStatus = async (leaveId, newStatus) => {
     const { error } = await supabase.from('leaves').update({ status: newStatus }).eq('id', leaveId);
-    if (!error) fetchData();
+    if (!error) await fetchData();
   };
 
   const openLogModal = (log = null) => {
@@ -331,19 +331,19 @@ const Attendance = () => {
       const { error } = await supabase.from('time_logs').update({
         project_id: data.project_id, log_date: data.date, hours: parseFloat(data.hours), activity: data.activity, comment: data.comment
       }).eq('id', editingLogId);
-      if (!error) { setIsLogTimeOpen(false); fetchData(); }
+      if (!error) { setIsLogTimeOpen(false); await fetchData(); }
     } else {
       const { error } = await supabase.from('time_logs').insert([{
         user_id: profile.id, project_id: data.project_id, log_date: data.date, hours: parseFloat(data.hours), activity: data.activity, comment: data.comment
       }]);
-      if (!error) { setIsLogTimeOpen(false); fetchData(); }
+      if (!error) { setIsLogTimeOpen(false); await fetchData(); }
     }
   };
 
   const onDeleteLog = async (id) => {
     if (window.confirm('Are you sure you want to delete this time log?')) {
       const { error } = await supabase.from('time_logs').delete().eq('id', id);
-      if (!error) fetchData();
+      if (!error) await fetchData();
     }
   };
 

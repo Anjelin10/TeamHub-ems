@@ -177,7 +177,7 @@ const Worksheets = () => {
     if (!error) {
       setIsCreateOpen(false);
       setParentTask(null);
-      fetchWorkPackages();
+      await fetchWorkPackages();
     }
   };
 
@@ -198,14 +198,14 @@ const Worksheets = () => {
     if (!error) {
       setIsEditOpen(false);
       setEditingTask(null);
-      fetchWorkPackages();
+      await fetchWorkPackages();
     }
   };
 
   const onDeleteWorkPackage = async (id) => {
     if (window.confirm("Are you sure you want to permanently delete this work package? This cannot be undone.")) {
       const { error } = await supabase.from('projects').delete().eq('id', id);
-      if (!error) fetchWorkPackages();
+      if (!error) await fetchWorkPackages();
     }
   };
 

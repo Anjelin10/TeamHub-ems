@@ -82,7 +82,7 @@ const Dashboard = () => {
     <div className="space-y-6 max-w-7xl mx-auto">
       <div className="pb-4 border-b border-gray-200 dark:border-gray-800">
         <h2 className="text-2xl font-normal text-gray-800 dark:text-gray-100">
-          {profile?.role === 'admin' ? 'Company Overview' : profile?.role === 'tl' ? 'Team Productivity' : 'My Performance'}
+          {profile?.role === 'admin' ? `Welcome ${profile?.company?.name || 'Company'}!` : profile?.role === 'tl' ? 'Team Productivity' : 'My Performance'}
         </h2>
         <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Analyze task completion and work hours over time.</p>
       </div>
